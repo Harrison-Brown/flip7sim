@@ -12,6 +12,10 @@ class Player:
     last_action: Action | None = None
 
     @property
+    def name(self) -> str:
+        return str(self.strategy).replace('Strategy', 'Player')
+
+    @property
     def state(self) -> PlayerState:
         return PlayerState(self.hand, self.score, self.last_action)
 
@@ -23,8 +27,15 @@ class Player:
 
         return action
     
+    def __repr__(self) -> str:
+        return f'Player({", ".join(f"{k}={v}" for k, v in self.__dict__.items())})'
+    
+    def __str__(self) -> str:
+        return self.__repr__()
 
 
 if __name__ == "__main__":
     player = Player(RandomStrategy())
-    print(player.hand, player.score)
+    # print(player.hand, player.score)
+    print(player)
+    print(player.name)

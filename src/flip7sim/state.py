@@ -1,6 +1,5 @@
 from dataclasses import dataclass, field
 from flip7sim.util import Action
-from abc import ABC, abstractmethod
 
 
 @dataclass(frozen=True)
