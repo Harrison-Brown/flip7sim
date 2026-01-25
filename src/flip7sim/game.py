@@ -1,5 +1,6 @@
 from dataclasses import dataclass
-from flip7sim.player import Player, PlayerState
+from flip7sim.player import Player
+from flip7sim.state import GameState, PlayerState
 import random
 
 
@@ -32,9 +33,4 @@ class Game:
     
     def run_sim(self) -> None:
         pass
-
-@dataclass
-class GameState:
-    playerstates: list[PlayerState]
-    remaining_deck: list[int]
 
