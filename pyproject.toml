@@ -1,0 +1,18 @@
+[project]
+name = "flip7sim"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "ipykernel>=7.1.0",
+    "pandas>=3.0.0",
+    "plotly>=6.5.2",
+]
+
+[project.scripts]
+flip7sim = "flip7sim:main"
+
+[build-system]
+requires = ["uv_build>=0.9.21,<0.10.0"]
+build-backend = "uv_build"
