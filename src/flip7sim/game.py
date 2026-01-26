@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from flip7sim.player import Player
 from flip7sim.state import GameState, PlayerState
-from flip7sim.util import Action
+from flip7sim.util import PlayerAction
 import random
 
 
@@ -43,10 +43,10 @@ class Game:
                 player.hand.append(self.deck.draw_card())
 
             # Player turns
-            while len(active_players := [p for p in self.players if p.last_action != Action.STAND]) > 0:
+            while len(active_players := [p for p in self.players if p.last_action != PlayerAction.STAND]) > 0:
                 for player in active_players:
                     action = player.hit_or_stand(self.state)
-                    if action == Action.HIT:
+                    if action == PlayerAction.HIT:
                         player.hand.append(self.deck.draw_card())
 
             # Discard hands

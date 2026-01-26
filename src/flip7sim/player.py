@@ -1,7 +1,7 @@
 from enum import Enum, auto
 from flip7sim.strategy import Strategy, RandomStrategy
 from flip7sim.state import PlayerState, GameState
-from flip7sim.util import Action
+from flip7sim.util import PlayerAction
 from dataclasses import dataclass, field
 
 @dataclass
@@ -9,7 +9,7 @@ class Player:
     strategy: Strategy
     hand: list[int] = field(default_factory=list[int])
     score: int = 0
-    last_action: Action | None = None
+    last_action: PlayerAction | None = None
 
     @property
     def name(self) -> str:
@@ -19,10 +19,10 @@ class Player:
     def state(self) -> PlayerState:
         return PlayerState(self.hand, self.score, self.last_action)
 
-    def hit_or_stand(self, gamestate: GameState) -> Action:
+    def hit_or_stand(self, gamestate: GameState) -> PlayerAction:
         action = self.strategy.hit_or_stand(self.state, gamestate)
         self.last_action = action
-        if action == Action.STAND:
+        if action == PlayerAction.STAND:
             self.score += sum(self.hand)
 
         return action

@@ -1,12 +1,12 @@
 from dataclasses import dataclass, field
-from flip7sim.util import Action
+from flip7sim.util import PlayerAction
 
 
 @dataclass(frozen=True)
 class PlayerState:
     hand: list[int]
     score: int
-    last_action: Action | None
+    last_action: PlayerAction | None
 
 @dataclass(frozen=True)
 class GameState:

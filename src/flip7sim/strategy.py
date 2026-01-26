@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from flip7sim.util import Action
+from flip7sim.util import PlayerAction
 from flip7sim.state import PlayerState, GameState, StrategyState
 from dataclasses import dataclass
 import random
@@ -7,7 +7,7 @@ import random
 class Strategy(ABC):
 
     @abstractmethod
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         pass
 
     @property
@@ -18,9 +18,9 @@ class Strategy(ABC):
         return f'{self.__class__.__name__}({", ".join(f"{k}={v}" for k, v in self.__dict__.items())})'
 
 class RandomStrategy(Strategy):
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
 
-        return random.choice([Action.HIT, Action.STAND])
+        return random.choice([PlayerAction.HIT, PlayerAction.STAND])
     
 class HitBelowNPointsStrategy(Strategy):
     def __init__(self, n: int):
@@ -30,11 +30,11 @@ class HitBelowNPointsStrategy(Strategy):
     def name(self) -> str:
         return f'HitBelow{self.n}PointsStrategy'
 
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         if sum(player.hand) < self.n:
-            return Action.HIT
+            return PlayerAction.HIT
         else:
-            return Action.STAND
+            return PlayerAction.STAND
 
 @dataclass
 class HitBelowNCardsStrategy(Strategy):
@@ -45,28 +45,28 @@ class HitBelowNCardsStrategy(Strategy):
     def name(self) -> str:
         return f'HitBelow{self.n}CardsStrategy'
   
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         if len(player.hand) < self.n:
-            return Action.HIT
+            return PlayerAction.HIT
         else:
-            return Action.STAND
+            return PlayerAction.STAND
         
 class HitUntilAllOthersStandStrategy(Strategy):
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         for pstate in gamestate.playerstates:
-            if pstate != player and pstate.last_action != Action.STAND:
-                return Action.HIT
-        return Action.STAND
+            if pstate != player and pstate.last_action != PlayerAction.STAND:
+                return PlayerAction.HIT
+        return PlayerAction.STAND
         
 class HitUntilHighCardStrategy(Strategy):
     def __init__(self, high_card: int):
         self.high_card = high_card
 
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         if any(card >= self.high_card for card in player.hand):
-            return Action.STAND
+            return PlayerAction.STAND
         else:
-            return Action.HIT
+            return PlayerAction.HIT
         
 class HitUntilNAboveHighCardsStrategy(Strategy):
     def __init__(self, n: int, high_card: int):
@@ -77,12 +77,12 @@ class HitUntilNAboveHighCardsStrategy(Strategy):
     def name(self) -> str:
         return f'HitUntil{self.n}Above{self.high_card}Strategy'
 
-    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> Action:
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         high_card_count = sum(1 for card in player.hand if card >= self.high_card)
         if high_card_count >= self.n:
-            return Action.STAND
+            return PlayerAction.STAND
         else:
-            return Action.HIT
+            return PlayerAction.HIT
         
 if __name__ == "__main__":
     strategy = HitBelowNPointsStrategy(15)

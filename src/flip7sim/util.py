@@ -1,5 +1,5 @@
 from enum import Enum, auto
 
-class Action(Enum):
+class PlayerAction(Enum):
     HIT = auto()
     STAND = auto()
