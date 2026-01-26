@@ -1,7 +1,7 @@
 from enum import Enum, auto
 from flip7sim.strategy import Strategy, RandomStrategy
 from flip7sim.state import PlayerState, GameState
-from flip7sim.util import PlayerAction
+from flip7sim.util import PlayerAction, PlayerStatus
 from dataclasses import dataclass, field
 
 @dataclass
@@ -10,6 +10,7 @@ class Player:
     hand: list[int] = field(default_factory=list[int])
     score: int = 0
     last_action: PlayerAction | None = None
+    status: PlayerStatus = PlayerStatus.ACTIVE
 
     @property
     def name(self) -> str:
@@ -24,9 +25,10 @@ class Player:
         self.last_action = action
         if action == PlayerAction.STAND:
             self.score += sum(self.hand)
-
         return action
     
+    
+
     def __repr__(self) -> str:
         return f'Player({", ".join(f"{k}={v}" for k, v in self.__dict__.items())})'
     

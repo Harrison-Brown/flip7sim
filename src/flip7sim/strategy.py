@@ -36,7 +36,6 @@ class HitBelowNPointsStrategy(Strategy):
         else:
             return PlayerAction.STAND
 
-@dataclass
 class HitBelowNCardsStrategy(Strategy):
     def __init__(self, n: int):
         self.n = n
