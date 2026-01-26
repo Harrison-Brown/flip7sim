@@ -105,6 +105,26 @@ class HitIfPToBustStrategy(Strategy):
         else:
             return PlayerAction.STAND
         
+
+# Gamble at beginning, then play safe
+class GambleNTurnsThenSafeStrategy(Strategy):
+    def __init__(self, gamble_turns: int = 2):
+        self.gamble_turns = gamble_turns
+
+    @property
+    def name(self) -> str:
+        return f'Gamble{self.gamble_turns}TurnsThenSafeStrategy'
+    
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
+        if gamestate.round <= self.gamble_turns:
+            # Need gamble definition
+            pass
+        else:
+            # Play safe definition
+            pass
+
+        raise NotImplementedError("GambleNTurnsThenSafeStrategy is not yet implemented.")        
+    
 if __name__ == "__main__":
     strategy = HitBelowNPointsStrategy(15)
     print(strategy)
