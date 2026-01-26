@@ -102,3 +102,15 @@ class GameResult:
                 data['busts']
             ])
         return tabulate(table, headers=["Player Name", "Rounds Played", "Total Score", "Average Score", "Busts"])
+    
+@dataclass(frozen=True)
+class PlayerStatistics:
+    rounds_played: int
+    final_score: int
+    busts: int
+
+    @property
+    def average_round_points(self) -> float:
+        return self.final_score / self.rounds_played
+    
+    
