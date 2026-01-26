@@ -1,0 +1,1 @@
+Install with `uv sync`, run with `uv run main.py`
