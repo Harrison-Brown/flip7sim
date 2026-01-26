@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from flip7sim.player import Player
 from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState
-from flip7sim.strategy import RandomStrategy
+from flip7sim.strategy import RandomStrategy, HitUntilHighCardStrategy, HitBelowNCardsStrategy, HitBelowNPointsStrategy, HitUntilNAboveHighCardsStrategy
 from flip7sim.logger import get_logger
 import random
+from tabulate import tabulate
 
 logger = get_logger(__name__)
 
@@ -38,19 +39,26 @@ class Game:
         return [(player.name, player.score) for player in self.players]
     
     @property
+    def round_results(self) -> str:
+        
+        return tabulate([[player.name, player.score, player.hand, player.status] for player in self.players], headers=["Player", "Score", "Hand", "Status"])
+    
+    @property
     def active_players(self) -> list[Player]:
         return [player for player in self.players if player.status == PlayerStatus.ACTIVE]
 
     def run_sim(self) -> None:
+        round_number = 0
         while max(player.score for player in self.players) < 200:
-        
+            round_number += 1
+
             # Initial deal
             for player in self.players:
                 player.hand.append(self.deck.draw_card())
 
             # Player turns
             while self.active_players:
-                logger.debug(f"Current game state: {self.state}")
+
                 for player in self.active_players:
                     action = player.hit_or_stand(self.state)
                     if action == PlayerAction.HIT:
@@ -60,6 +68,7 @@ class Game:
                         player.hand.append(card)
                     elif action == PlayerAction.STAND:
                         player.status = PlayerStatus.STANDING
+            logger.debug(f"Round {round_number} Results:\n{self.round_results}")
 
             # End of round cleanup
             for player in self.players:
@@ -74,9 +83,14 @@ class Game:
         
 if __name__ == "__main__":
     logger.info("Starting a new game simulation.")
-    players = [Player(RandomStrategy()) for _ in range(4)]
+    players = [
+        Player(HitUntilNAboveHighCardsStrategy(2, 10)),
+        # Player(HitBelowNCardsStrategy(4)),
+        # Player(HitBelowNCardsStrategy(3)),
+        # Player(HitUntilHighCardStrategy(11)),
+        # Player(HitBelowNPointsStrategy(30))
+    ]
     logger.debug(f"Initialized players: {[player.name for player in players]}")
     game = Game(*players)
     logger.debug("Game initialized.")
     game.run_sim()
-    print(game.scoreboard)

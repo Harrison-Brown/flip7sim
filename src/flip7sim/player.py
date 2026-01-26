@@ -13,7 +13,7 @@ class Player:
 
     @property
     def name(self) -> str:
-        return str(self.strategy).replace('Strategy', 'Player')
+        return str(self.strategy.name).replace('Strategy', 'Player')
 
     @property
     def state(self) -> PlayerState:

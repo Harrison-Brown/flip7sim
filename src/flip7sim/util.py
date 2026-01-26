@@ -5,11 +5,17 @@ class PlayerAction(Enum):
     HIT = auto()
     STAND = auto()
 
+    def __str__(self) -> str:
+        return self.name.capitalize()
+    
 class PlayerStatus(Enum):
     ACTIVE = auto()
     STANDING = auto()
     BUSTED = auto()
 
+    def __str__(self) -> str:
+        return self.name.capitalize()
+    
 @dataclass(frozen=True)
 class PlayerState:
     hand: list[int]

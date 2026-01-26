@@ -60,6 +60,10 @@ class HitUntilHighCardStrategy(Strategy):
     def __init__(self, high_card: int):
         self.high_card = high_card
 
+    @property
+    def name(self) -> str:
+        return f'HitUntil{self.high_card}Strategy'
+
     def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
         if any(card >= self.high_card for card in player.hand):
             return PlayerAction.STAND
