@@ -5,6 +5,7 @@ description = "Runs Monte Carlo simulations of card game Flip 7 and records resu
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
+    "colorlog>=6.10.1",
     "ipykernel>=7.1.0",
     "pandas>=3.0.0",
     "plotly>=6.5.2",

@@ -1,37 +1,45 @@
 import logging
-
-class ColoredFormatter(logging.Formatter):
-    """A custom logging formatter that adds ANSI color codes based on log level."""
-
-    COLORS = {
-        'DEBUG': '\033[94m',      # Blue
-        'INFO': '\033[92m',       # Green
-        'WARNING': '\033[93m',    # Yellow
-        'ERROR': '\033[91m',      # Red
-        'CRITICAL': '\033[95m'    # Magenta
-    }
-    RESET = '\033[0m'
-
-    def format(self, record):
-        color = self.COLORS.get(record.levelname, self.RESET)
-        message = super().format(record)
-        return f"{color}{message}{self.RESET}"
+import colorlog
 
 def get_logger(name: str, level: int = logging.DEBUG) -> logging.Logger:
-    """Get a configured logger with color formatting.
-
+    """Creates and returns a logger with the specified name and level.
+    
+    The logger is configured to output colored logs to the console.
+    
     Args:
-        name: The name of the logger.
-        level: The logging level (default: DEBUG).
-
+        name (str): The name of the logger.
+        level (int): The logging level (default is logging.DEBUG).
+        
     Returns:
-        A configured logger instance.
+        logging.Logger: Configured logger instance.
     """
     logger = logging.getLogger(name)
-    if not logger.handlers:
+    logger.setLevel(level)
+
+    if not logger.hasHandlers():
         handler = logging.StreamHandler()
-        formatter = ColoredFormatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+        handler.setLevel(level)
+
+        formatter = colorlog.ColoredFormatter(
+            "%(asctime)s | %(log_color)s%(levelname)-8s%(reset)s | %(purple)s%(name)s%(reset)s | %(message)s",
+            datefmt="%Y-%m-%d %H:%M:%S",
+            log_colors={
+                "DEBUG": "cyan",
+                "INFO": "green",
+                "WARNING": "yellow",
+                "ERROR": "red",
+                "CRITICAL": "bold_red",
+            },
+        )
         handler.setFormatter(formatter)
         logger.addHandler(handler)
-        logger.setLevel(level)
+
     return logger
+
+if __name__ == "__main__":
+    test_logger = get_logger("test_logger", logging.DEBUG)
+    test_logger.debug("This is a debug message.")
+    test_logger.info("This is an info message.")
+    test_logger.warning("This is a warning message.")
+    test_logger.error("This is an error message.")
+    test_logger.critical("This is a critical message.")
