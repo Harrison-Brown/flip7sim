@@ -2,17 +2,7 @@ import logging
 import colorlog
 
 def get_logger(name: str, level: int = logging.DEBUG) -> logging.Logger:
-    """Creates and returns a logger with the specified name and level.
     
-    The logger is configured to output colored logs to the console.
-    
-    Args:
-        name (str): The name of the logger.
-        level (int): The logging level (default is logging.DEBUG).
-        
-    Returns:
-        logging.Logger: Configured logger instance.
-    """
     logger = logging.getLogger(name)
     logger.setLevel(level)
 

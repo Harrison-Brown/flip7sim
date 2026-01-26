@@ -2,6 +2,9 @@ from abc import ABC, abstractmethod
 from flip7sim.util import GameState, PlayerAction, PlayerState
 from dataclasses import dataclass
 import random
+from flip7sim.logger import get_logger
+
+logger = get_logger(__name__)
 
 class Strategy(ABC):
 
@@ -85,6 +88,22 @@ class HitUntilNAboveHighCardsStrategy(Strategy):
             return PlayerAction.STAND
         else:
             return PlayerAction.HIT
+        
+class HitIfPToBustStrategy(Strategy):
+    def __init__(self, p: float):
+        self.p = p
+
+    @property
+    def name(self) -> str:
+        return f'HitIf{int(self.p * 100)}%ToBustStrategy'
+
+    def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
+        bust_cards = [card for card in gamestate.remaining_deck if card in player.hand]
+        p_bust = len(bust_cards) / len(gamestate.remaining_deck) if gamestate.remaining_deck else 0.0
+        if p_bust < self.p:
+            return PlayerAction.HIT
+        else:
+            return PlayerAction.STAND
         
 if __name__ == "__main__":
     strategy = HitBelowNPointsStrategy(15)

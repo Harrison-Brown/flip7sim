@@ -49,6 +49,7 @@ class Game:
 
     def run_sim(self) -> None:
         round_number = 0
+        round_states: list[GameState] = []
         while max(player.score for player in self.players) < 200:
             round_number += 1
 
@@ -85,10 +86,9 @@ if __name__ == "__main__":
     logger.info("Starting a new game simulation.")
     players = [
         Player(HitUntilNAboveHighCardsStrategy(2, 10)),
-        # Player(HitBelowNCardsStrategy(4)),
-        # Player(HitBelowNCardsStrategy(3)),
-        # Player(HitUntilHighCardStrategy(11)),
-        # Player(HitBelowNPointsStrategy(30))
+        Player(HitBelowNCardsStrategy(4)),
+        Player(HitUntilHighCardStrategy(11)),
+        Player(HitBelowNPointsStrategy(30))
     ]
     logger.debug(f"Initialized players: {[player.name for player in players]}")
     game = Game(*players)
