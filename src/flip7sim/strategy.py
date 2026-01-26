@@ -1,6 +1,5 @@
 from abc import ABC, abstractmethod
-from flip7sim.util import PlayerAction
-from flip7sim.state import PlayerState, GameState, StrategyState
+from flip7sim.util import GameState, PlayerAction, PlayerState
 from dataclasses import dataclass
 import random
 

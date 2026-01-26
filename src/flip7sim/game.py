@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from flip7sim.player import Player
-from flip7sim.state import GameState, PlayerState
-from flip7sim.util import PlayerAction, PlayerStatus
+from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState
 from flip7sim.strategy import RandomStrategy
 from flip7sim.logger import get_logger
 import random

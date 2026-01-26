@@ -1,7 +1,6 @@
 from enum import Enum, auto
 from flip7sim.strategy import Strategy, RandomStrategy
-from flip7sim.state import PlayerState, GameState
-from flip7sim.util import PlayerAction, PlayerStatus
+from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState
 from dataclasses import dataclass, field
 
 @dataclass
