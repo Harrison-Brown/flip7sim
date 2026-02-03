@@ -3,6 +3,9 @@ from flip7sim.util import GameState, PlayerAction, PlayerState
 from dataclasses import dataclass
 import random
 from flip7sim.logger import get_logger
+from typing import Callable, Type
+
+PlayerActionFunction = Callable[[PlayerState, GameState], PlayerAction]
 
 logger = get_logger(__name__)
 
@@ -18,6 +21,13 @@ class Strategy(ABC):
 
     def __str__(self) -> str:
         return f'{self.__class__.__name__}({", ".join(f"{k}={v}" for k, v in self.__dict__.items())})'
+    
+    def always_hit_on_6_wrapper(self, f: PlayerActionFunction) -> PlayerActionFunction:
+        def wrapper(player: PlayerState, gamestate: GameState) -> PlayerAction:
+            if len(player.hand) == 6:
+                return PlayerAction.HIT
+            return f(player, gamestate)
+        return wrapper
 
 class RandomStrategy(Strategy):
     def hit_or_stand(self, player: PlayerState, gamestate: GameState) -> PlayerAction:
