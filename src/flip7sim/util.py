@@ -75,20 +75,8 @@ class GameResult:
 
     @property
     def player_statistics(self) -> dict[str, dict[str, float]]:
-        # This whole thing is wrong!!
-        stats: dict[str, dict[str, float]] = {}
-        for round_result in self.round_results:
-            for pr in round_result.player_results:
-                if pr.player_name not in stats:
-                    stats[pr.player_name] = {'rounds_played': 0, 'total_score': 0, 'busts': 0}
-                stats[pr.player_name]['rounds_played'] += 1
-                stats[pr.player_name]['total_score'] += pr.score # This is wrong!!
-                if pr.status == PlayerStatus.BUSTED:
-                    stats[pr.player_name]['busts'] += 1
-        for player_name, data in stats.items():
-            data['average_score'] = data['total_score'] / data['rounds_played'] if data['rounds_played'] > 0 else 0.0
-        return stats
-    
+        raise NotImplementedError('GameResult.player_statistics is not implemented yet.')
+
     @property
     def print_player_statistics(self) -> str:
         from tabulate import tabulate
