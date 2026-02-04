@@ -30,6 +30,7 @@ class GameState:
 
 @dataclass(frozen=True)
 class PlayerRoundResult:
+    round_number: int
     player_id: int
     player_name: str
     strategy_name: str
@@ -57,11 +58,15 @@ class RoundResult:
 
 @dataclass(frozen=True)
 class GameResult:
-    round_results: list[RoundResult]
+    player_round_results: list[PlayerRoundResult]
 
     @property
     def final_scores(self) -> list[tuple[int, str, int]]:
-        return sorted([(pr.player_id, pr.player_name, pr.score) for pr in self.round_results[-1].player_results])
+        final_scores = []
+        for pr in self.player_round_results:
+            if pr.round_number == max(r.round_number for r in self.player_round_results):
+                final_scores.append((pr.player_id, pr.player_name, pr.score))
+        return final_scores
     
     @property
     def winner(self) -> tuple[str, int]:
@@ -71,7 +76,7 @@ class GameResult:
     
     @property
     def total_rounds(self) -> int:
-        return len(self.round_results)
+        return max(pr.round_number for pr in self.player_round_results)
 
     @property
     def player_statistics(self) -> dict[str, dict[str, float]]:

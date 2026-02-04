@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from flip7sim.deck import Deck
 from flip7sim.player import Player
-from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState, RoundResult, PlayerRoundResult, GameResult
+from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState, PlayerRoundResult, GameResult
 from flip7sim.strategy import RandomStrategy, HitUntilHighCardStrategy, HitBelowNCardsStrategy, HitBelowNPointsStrategy, HitUntilNAboveHighCardsStrategy
 from flip7sim.logger import get_logger
 from tabulate import tabulate
@@ -32,7 +32,7 @@ class Game:
         return [player for player in self.players if player.status == PlayerStatus.ACTIVE]
 
     def run_sim(self) -> GameResult:
-        round_results: list[RoundResult] = []
+        player_round_results: list[PlayerRoundResult] = []
         while max(player.score for player in self.players) < 200:
             self.round += 1
 
@@ -53,22 +53,24 @@ class Game:
                     elif action == PlayerAction.STAND:
                         player.status = PlayerStatus.STANDING
 
-            round_result = RoundResult(
-                round_number=self.round,
-                player_results=[
-                    PlayerRoundResult(
-                        player_id=i,
-                        player_name=player.name,
-                        strategy_name=player.strategy.name,
-                        score=player.score,
-                        hand=player.hand.copy(),
-                        status=player.status
-                    )
-                    for i, player in enumerate(self.players)
-                ]
-            )
-            round_results.append(round_result)
-            logger.info(f'Completed round {self.round}:\n{round_result.print_table()}')
+            round_results = [
+                PlayerRoundResult(
+                    round_number=self.round,
+                    player_id=i,
+                    player_name=player.name,
+                    strategy_name=player.strategy.name,
+                    score=player.score,
+                    hand=player.hand.copy(),
+                    status=player.status
+                )
+                for i, player in enumerate(self.players)
+            ]
+
+            logger.debug(f'Completed round {self.round}:\n{tabulate([[pr.player_id, pr.player_name, pr.strategy_name, pr.score, pr.hand, pr.status] for pr in round_results], headers=["Player ID", "Player Name", "Strategy", "Score", "Hand", "Status"])}')
+
+            player_round_results.extend(round_results)
+
+            # logger.debug(f'Completed round {self.round}:\n{round_result.print_table()}')
 
             # End of round cleanup
             for player in self.players:
@@ -83,7 +85,7 @@ class Game:
         winner = max(self.players, key=lambda p: p.score)
         logger.info(f'Game over! Winner is {winner.name} with score {winner.score}.')
 
-        return GameResult(round_results=round_results)
+        return GameResult(player_round_results)
 
         
 if __name__ == "__main__":
@@ -101,4 +103,4 @@ if __name__ == "__main__":
     logger.info("Game simulation completed.")
     logger.info(f'Final Scores: {gameresult.final_scores}')
     logger.info(f'Winner: {gameresult.winner[0]} with score {gameresult.winner[1]}')
-    logger.info(f'Statistics:\n{gameresult.print_player_statistics}')
+    # logger.info(f'Statistics:\n{gameresult.print_player_statistics}')
