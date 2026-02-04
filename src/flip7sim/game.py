@@ -1,28 +1,12 @@
 from dataclasses import dataclass
+from flip7sim.deck import Deck
 from flip7sim.player import Player
 from flip7sim.util import GameState, PlayerAction, PlayerStatus, PlayerState, RoundResult, PlayerRoundResult, GameResult
 from flip7sim.strategy import RandomStrategy, HitUntilHighCardStrategy, HitBelowNCardsStrategy, HitBelowNPointsStrategy, HitUntilNAboveHighCardsStrategy
 from flip7sim.logger import get_logger
-import random
 from tabulate import tabulate
 
 logger = get_logger(__name__)
-
-class Deck:
-    def __init__(self):
-        self.cards: list[int] = [0] + [i for i in range(1, 13) for _ in range(i)]
-        random.shuffle(self.cards)
-        self.discard_pile: list[int] = []
-
-    def shuffle(self):
-        self.cards += self.discard_pile
-        random.shuffle(self.cards)
-        self.discard_pile.clear()
-
-    def draw_card(self) -> int:
-        if not self.cards:
-            self.shuffle()
-        return self.cards.pop()
 
 class Game:
     def __init__(self, *players: Player):

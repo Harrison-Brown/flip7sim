@@ -3,7 +3,7 @@ from flip7sim.util import GameState, PlayerAction, PlayerState
 from dataclasses import dataclass
 import random
 from flip7sim.logger import get_logger
-from typing import Callable, Type
+from typing import Callable
 
 PlayerActionFunction = Callable[[PlayerState, GameState], PlayerAction]
 
